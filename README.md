@@ -1,39 +1,57 @@
-**Welcome to your Base44 project** 
+# JB³ SuperAgents — Base44 Agent Builder
 
-**About**
+**A Base44-connected React application for exploring agent management and related workflows.**
 
-View and Edit  your app on [Base44.com](http://Base44.com) 
+## What is in this repository
 
-This project contains everything you need to run your app locally.
+The frontend uses React, Vite and the Base44 SDK. The application routes found in `src/App.jsx` include:
 
-**Edit the code in your local development environment**
+- Dashboard (`/`)
+- Repository Explorer (`/repos`)
+- VoiceGrid (`/voicegrid`)
+- Sync Overview and Verification (`/sync`, `/verify`)
+- Agent Cleanup (`/cleanup`)
 
-Any change pushed to the repo will also be reflected in the Base44 Builder.
+Authentication gating is present in the application shell. The existence of these routes does **not** verify that every external integration or workflow is operational.
 
-**Prerequisites:** 
+## Run locally
 
-1. Clone the repository using the project's Git URL 
-2. Navigate to the project directory
-3. Install dependencies: `npm install`
-4. Create an `.env.local` file and set the right environment variables
+Prerequisites: Node.js and npm; access to the appropriate Base44 application configuration.
 
+```bash
+npm install
 ```
+
+Create a local `.env.local` file using the correct values for your own Base44 instance:
+
+```dotenv
 VITE_BASE44_APP_ID=your_app_id
-VITE_BASE44_APP_BASE_URL=your_backend_url
-
-e.g.
-VITE_BASE44_APP_ID=cbef744a8545c389ef439ea6
-VITE_BASE44_APP_BASE_URL=https://my-to-do-list-81bfaad7.base44.app
+VITE_BASE44_APP_BASE_URL=https://your-app.base44.app
 ```
 
-Run the app: `npm run dev`
+Then:
 
-**Publish your changes**
+```bash
+npm run dev
+```
 
-Open [Base44.com](http://Base44.com) and click on Publish.
+Available package scripts include `build`, `lint`, `typecheck` and `preview`. These scripts have not been run as part of this documentation update.
 
-**Docs & Support**
+Changes pushed to this connected repository may be reflected in the Base44 Builder. Review your publishing workflow before modifying the application.
 
-Documentation: [https://docs.base44.com/Integrations/Using-GitHub](https://docs.base44.com/Integrations/Using-GitHub)
+## Related repositories
 
-Support: [https://app.base44.com/support](https://app.base44.com/support)
+- [SuperAgents demo configuration library](https://github.com/JB3Ai/JB3ai_SuperAgents) — sample agent identity and settings files.
+- [Nexus Command Centre](https://github.com/JB3Ai/JB3_Base44_AgentBuilder) — separate React/FastAPI dashboard prototype.
+
+These projects share a SuperAgents concept; direct runtime integration has not been established.
+
+## Status
+
+**Development / integration verification pending.** The repository's routes and dependencies are documented, not certified as production-ready.
+
+## Resources
+
+- [Base44 GitHub integration guide](https://docs.base44.com/Integrations/Using-GitHub)
+- [Base44 support](https://app.base44.com/support)
+- [JB³ portfolio](https://github.com/JB3Ai/JB3Ai)
